@@ -13,8 +13,12 @@
             color: #3d4f60; /* Bleu-gris foncé pour le texte général */
             transition: background-color 0.3s ease, color 0.3s ease;
         }
+        /* Nouvelle couleur de fond pour la navigation en mode clair */
+        nav {
+            background-color: #FDFDF5; /* Ecru très clair pour la barre de navigation en mode clair */
+        }
         .glossary-container {
-            background-color: #FFFFFF; /* Blanc pur pour le conteneur principal */
+            background-color: #F8FCFF; /* Fond légèrement plus foncé pour les définitions en mode clair */
             border-radius: 0.75rem;
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18), 0 8px 8px rgba(0, 0, 0, 0.12);
             padding: 2rem;
@@ -62,6 +66,7 @@
             color: #3d4f60; /* Texte général pour les définitions */
             position: relative;
             padding-left: 1.5rem; /* Pour l'icône de puce personnalisée */
+            transition: background-color 0.2s ease; /* Transition pour le survol */
         }
         li:last-child {
             margin-bottom: 0;
@@ -76,12 +81,16 @@
             position: absolute;
             left: 0;
         }
+        li:hover { /* Effet de survol pour les définitions en mode clair */
+            background-color: #F0F4F8; /* Couleur claire au survol */
+            border-radius: 0.25rem;
+        }
         strong {
             color: #1A3B5A; /* Bleu nuit premium pour les termes dans les définitions */
         }
         a {
             color: #2A527B; /* Bleu plus clair pour les liens */
-            text-decoration: underline;
+            text-decoration: none; /* Retirer le soulignement par défaut des liens */
         }
         a:hover {
             color: #1A3B5A; /* Changement de couleur au survol */
@@ -92,9 +101,15 @@
             background-color: #0F172A; /* slate-900 */
             color: #E2E8F0; /* slate-200 */
         }
+        body.dark-theme nav { /* Garde le fond sombre pour la nav en mode sombre */
+            background-color: #1E293B; /* slate-800 */
+        }
         body.dark-theme .glossary-container {
             background-color: #1E293B; /* slate-800 */
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 8px 8px rgba(0, 0, 0, 0.25);
+        }
+        body.dark-theme h1 { /* Style pour le titre en mode sombre */
+            color: #FFFFFF; /* Blanc pur pour le titre en mode sombre */
         }
         body.dark-theme details {
             border-color: #334155; /* slate-700 */
@@ -115,6 +130,9 @@
         }
         body.dark-theme li::before {
             color: #60A5FA; /* Blue-400 for custom bullet */
+        }
+        body.dark-theme li:hover { /* Effet de survol pour les définitions en mode sombre */
+            background-color: #334155; /* Couleur plus foncée au survol en mode sombre */
         }
         body.dark-theme strong {
             color: #93C5FD; /* Blue-300 for bold terms */
@@ -149,18 +167,131 @@
         body.dark-theme .search-input::placeholder {
             color: #A0AEC0; /* Lighter placeholder text in dark theme */
         }
+        /* Styles spécifiques pour la navigation */
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1.5rem; /* Ajuster le padding pour une meilleure ergonomie */
+            border-radius: 9999px; /* Boutons pill-shaped */
+            font-weight: 600;
+            font-size: 1.125rem; /* Taille de police légèrement plus grande */
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        /* Couleurs pour les onglets */
+        .link-programme {
+            background-color: #10B981; /* emerald-500 */
+            color: white;
+        }
+        .link-programme:hover {
+            background-color: #059669; /* emerald-600 */
+        }
+        .link-competences {
+            background-color: #8B5CF6; /* violet-500 */
+            color: white;
+        }
+        .link-competences:hover {
+            background-color: #7C3AED; /* violet-600 */
+        }
+        .link-revision {
+            background-color: #F97316; /* orange-500 */
+            color: white;
+        }
+        .link-revision:hover {
+            background-color: #EA580C; /* orange-600 */
+        }
+        .link-acronymes {
+            background-color: #EC4899; /* pink-500 */
+            color: white;
+        }
+        .link-acronymes:hover {
+            background-color: #DB2777; /* pink-600 */
+        }
+        .link-lives-paie {
+            background-color: #EF4444; /* red-500 */
+            color: white;
+        }
+        .link-lives-paie:hover {
+            background-color: #DC2626; /* red-600 */
+        }
+        .link-lives-chef {
+            background-color: #6366F1; /* indigo-500 */
+            color: white;
+        }
+        .link-lives-chef:hover {
+            background-color: #4F46E5; /* indigo-600 */
+        }
+
+        /* Dark mode for tab colors */
+        body.dark-theme .nav-link.link-programme {
+            background-color: #34D399; /* emerald-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-programme:hover {
+            background-color: #10B981; /* emerald-500 */
+        }
+        body.dark-theme .nav-link.link-competences {
+            background-color: #A78BFA; /* violet-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-competences:hover {
+            background-color: #8B5CF6; /* violet-500 */
+        }
+        body.dark-theme .nav-link.link-revision {
+            background-color: #FB923C; /* orange-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-revision:hover {
+            background-color: #F97316; /* orange-500 */
+        }
+        body.dark-theme .nav-link.link-acronymes {
+            background-color: #F472B6; /* pink-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-acronymes:hover {
+            background-color: #EC4899; /* pink-500 */
+        }
+        body.dark-theme .nav-link.link-lives-paie {
+            background-color: #F87171; /* red-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-lives-paie:hover {
+            background-color: #EF4444; /* red-500 */
+        }
+        body.dark-theme .nav-link.link-lives-chef {
+            background-color: #818CF8; /* indigo-400 */
+            color: #1F2937; /* gray-800 */
+        }
+        body.dark-theme .nav-link.link-lives-chef:hover {
+            background-color: #6366F1; /* indigo-500 */
+        }
+
     </style>
 </head>
 <body class="antialiased">
 
-    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
         <header class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-gray-800">📖 Glossaire de la Paie et RH</h1>
             <p class="text-lg text-gray-500 mt-2">Votre compagnon expert pour maîtriser la terminologie</p>
-             <button id="theme-toggle" class="mt-4 bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300 flex items-center justify-center mx-auto gap-2">
+            <button id="theme-toggle" class="mt-4 bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300 flex items-center justify-center mx-auto gap-2">
                 Thème Sombre/Clair ☀️
             </button>
         </header>
+
+        <!-- Nouveaux onglets de navigation -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-8 p-4 rounded-lg shadow-xl dark:bg-slate-800">
+            <a href="https://projettechacademy.github.io/Competences-Epreuve-Gestionnaire-Paie/" class="nav-link link-programme">Programme Paie (Bac+2)</a>
+            <a href="https://projettechacademy.github.io/Programme-de-Revision-Gestionnaire-de-Paie/" class="nav-link link-competences">Compétences 🎓</a>
+            <a href="https://projettechacademy.github.io/Planning-des-Lives-/" class="nav-link link-revision">Révision 🔄</a>
+            <a href="https://projettechacademy.github.io/Acronyme-Paie-Academy---Guide-Ultime/" class="nav-link link-acronymes">Acronymes 🚀</a>
+            <a href="https://projettechacademy.github.io/Planning-des-Lives-/" class="nav-link link-lives-paie">Lives Paie RH Admn 🎤</a>
+            <a href="https://projettechacademy.github.io/Planning-des-Lives-chef-de-projet/" class="nav-link link-lives-chef">Lives Chef(fe) De Projet🎤</a>
+        </nav>
 
         <div class="glossary-container">
             <div class="mb-6">
@@ -168,7 +299,7 @@
             </div>
 
             <div id="glossary-content">
-                </div>
+            </div>
         </div>
     </div>
 
@@ -242,7 +373,7 @@
                 "Clôture de paie": "Opération marquant la fin de la période de paie et la validation des éléments de rémunération pour le calcul des salaires.",
                 "Code APE": "Code de l'Activité Principale Exercée, attribué par l'INSEE à chaque entreprise ou établissement, indiquant son secteur d'activité.",
                 "Codes Types de Personnel (CTP) URSSAF": "Codification propre à l'URSSAF pour les cotisations sociales qu'elle recouvre, permettant de faire le rapprochement entre les rubriques de paie et la DSN.",
-                "Coffre-fort numérique": "Espace sécurisé en ligne permettant de stocker des documents électroniques sensibles des salariés (bulletins de paie, contrats de travail, etc.). Il offre sécurité, confidentialité, accessibilité et économies de coûts. Son utilisation doit se conformer au RGPD.",
+                "Coffre-fort numérique": "Espace sécurisé en ligne permettant de stocker des documents électronnels sensibles des salariés (bulletins de paie, contrats de travail, etc.). Il offre sécurité, confidentialité, accessibilité et économies de coûts. Son utilisation doit se conformer au RGPD.",
                 "Collecte de données": "Consiste à rassembler des informations afin que ces dernières puissent être exploitables de façon simple et optimale par l'entreprise.",
                 "Comité d'hygiène, de sécurité et des conditions de travail (CHSCT)": "Instance représentative du personnel chargée de contribuer à la protection de la santé et de la sécurité des salariés (remplacé par le CSE pour ses missions spécifiques).",
                 "Comité social et économique (CSE)": "Instance de représentation du personnel obligatoire dans les entreprises de 11 salariés et plus, fusionnant les anciennes instances représentatives (DP, CE, CHSCT). Les heures supplémentaires au-delà du contingent annuel doivent faire l'objet d'une consultation du CSE si l'effectif est supérieur à 20 salariés.",
